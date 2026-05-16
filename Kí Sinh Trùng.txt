@@ -1,0 +1,133 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "🧬 Ký Sinh Trùng | Blox Fruit",
+   LoadingTitle = "Loading...",
+   LoadingUser = "Dũng DZ Mod",
+   KeySystem = false
+})
+
+local LuaChonVuKhi = "Cận Chiến (Melee)"
+local CheDoFarm = "Cấp Độ (Level)"
+local AutoFarmMain = false
+local AutoNhanNhiemVu = false
+local AutoQuaiGanNhat = false
+local AutoSaberQuest = false
+local AutoThuThapRuong = false
+local AutoThuThapTraiCay = false
+
+local TabTrangThai = Window:CreateTab("📊 Trạng Thái & Máy Chủ", 83755009367820)
+local TabCuaHang   = Window:CreateTab("🛒 Cửa Hàng", 83755009367820)
+local TabNongTrai  = Window:CreateTab("🌾 Nông Trại (Farm)", 83755009367820)
+local TabSeaEvent  = Window:CreateTab("🌊 Sự Kiện Biển", 83755009367820)
+local TabChiSoEsp  = Window:CreateTab("👁️ Chỉ Số & ESP", 83755009367820)
+local TabDichChuyen= Window:CreateTab("📍 Dịch Chuyển", 83755009367820)
+local TabGiamLag   = Window:CreateTab("⚡ Giảm Lag & FPS", 83755009367820)
+
+TabNongTrai:CreateSection("Tự Động Nông Trại Cốt Lõi")
+
+TabNongTrai:CreateDropdown({
+   Name = "Chọn Vũ Khí",
+   Options = {"Cận Chiến (Melee)", "Kiếm (Sword)", "Trái Ác Quỷ (Fruit)", "Súng (Gun)"},
+   CurrentOption = "Cận Chiến (Melee)",
+   MultipleOptions = false,
+   Callback = function(Option)
+      LuaChonVuKhi = Option
+   end,
+})
+
+TabNongTrai:CreateDropdown({
+   Name = "Chọn Chế Độ Nông Trại",
+   Options = {"Cấp Độ (Level)", "Thông Thạo (Mastery)", "Bounty"},
+   CurrentOption = "Cấp Độ (Level)",
+   MultipleOptions = false,
+   Callback = function(Option)
+      CheDoFarm = Option
+   end,
+})
+
+TabNongTrai:CreateToggle({
+   Name = "Bắt Đầu Nông Trại (Start Farm)",
+   CurrentValue = false,
+   Callback = function(Value)
+      AutoFarmMain = Value
+      task.spawn(function()
+         while AutoFarmMain do
+            task.wait(0.1)
+         end
+      end)
+   end,
+})
+
+TabNongTrai:CreateToggle({
+   Name = "Tự Động Nhận Nhiệm Vụ",
+   CurrentValue = false,
+   Callback = function(Value)
+      AutoNhanNhiemVu = Value
+   end,
+})
+
+TabNongTrai:CreateSection("Khác")
+
+TabNongTrai:CreateToggle({
+   Name = "Tiêu Diệt Quái Gần Nhất (Kill Mobs Nearest)",
+   CurrentValue = false,
+   Callback = function(Value)
+      AutoQuaiGanNhat = Value
+   end,
+})
+
+TabNongTrai:CreateToggle({
+   Name = "Nhiệm Vụ Saber Expert (Shanks Quest)",
+   CurrentValue = false,
+   Callback = function(Value)
+      AutoSaberQuest = Value
+   end,
+})
+
+TabNongTrai:CreateSection("Thu Thập")
+
+TabNongTrai:CreateToggle({
+   Name = "Tự Động Thu Thập Rương (Auto Chest)",
+   CurrentValue = false,
+   Callback = function(Value)
+      AutoThuThapRuong = Value
+      task.spawn(function()
+         while AutoThuThapRuong do
+            task.wait(0.1)
+         end
+      end)
+   end,
+})
+
+TabNongTrai:CreateToggle({
+   Name = "Tự Động Thu Thập Trái Cây (Auto Fruit)",
+   CurrentValue = false,
+   Callback = function(Value)
+      AutoThuThapTraiCay = Value
+   end,
+})
+
+TabGiamLag:CreateSection("Bộ Tối Ưu Hóa Đồ Họa")
+
+TabGiamLag:CreateButton({
+   Name = "Kích Hoạt Chế Độ Siêu Mượt (Xóa Hiệu Ứng)",
+   Callback = function()
+      game.Lighting.GlobalShadows = false
+      for _, v in pairs(game.Workspace:GetDescendants()) do
+         if v:IsA("Part") or v:IsA("MeshPart") then
+            v.Material = Enum.Material.SmoothPlastic
+            v.Reflectance = 0
+         elseif v:IsA("ParticleEmitter") or v:IsA("Smoke") then
+            v.Enabled = false
+         end
+      end
+   end,
+})
+
+Rayfield:Notify({
+   Title = "Ký Sinh Trùng Hub",
+   Content = "Mọi hệ thống đã được nạp thành công!",
+   Duration = 5,
+   Image = 83755009367820,
+})
